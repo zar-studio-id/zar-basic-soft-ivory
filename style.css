@@ -1,0 +1,286 @@
+/* =================================================================
+   ZAR STUDIO v2 — PAKET STANDAR (TEMA BASIC) • HARGA TERENDAH Rp 59k
+   TEMA: SOFT IVORY (AQIQAH & TASMIYAH) — Bersih, Tanpa Layer 2.5D/3D
+   ================================================================= */
+:root {
+  --ivory: #FAF8F5;
+  --pearl: #F3EFEA;
+  --taupe: #EAE2D7;
+  --bark: #4B433B;
+  --stone: #7A6E62;
+  --sand: #CBBBA6;
+  --line: rgba(75, 67, 59, 0.16);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #DDD6CC;
+  color: var(--bark);
+  -webkit-font-smoothing: antialiased;
+}
+body.locked { overflow: hidden; height: 100vh; }
+
+.device-shell {
+  width: 100%;
+  max-width: 440px;
+  min-height: 100vh;
+  margin: 0 auto;
+  position: relative;
+  background: var(--ivory);
+  overflow-x: clip;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14);
+}
+
+/* ===== SAMPUL ===== */
+.cover {
+  position: fixed;
+  inset: 0;
+  max-width: 440px;
+  margin: 0 auto;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 24px;
+  background: var(--ivory);
+  transition: opacity 0.75s ease, transform 0.85s var(--ease);
+}
+.cover.opened { opacity: 0; transform: translate3d(0, -102%, 0); pointer-events: none; }
+.cover-bg, .hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.92;
+  pointer-events: none;
+}
+.cover-inner { position: relative; z-index: 2; text-align: center; width: 100%; }
+.cover-name {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 44px;
+  font-weight: 500;
+  color: var(--bark);
+  line-height: 1.15;
+}
+.cover-date { margin-top: 8px; font-size: 12px; letter-spacing: 0.24em; color: var(--stone); }
+.guest-box {
+  margin: 28px auto 22px;
+  max-width: 260px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.72);
+}
+.guest-lbl { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--stone); }
+.guest-name { margin-top: 4px; font-family: "Cormorant Garamond", serif; font-size: 21px; font-weight: 600; color: var(--bark); }
+
+/* ===== BANDS ===== */
+.main { padding-bottom: 84px; }
+.band { position: relative; padding: 60px 24px; overflow: hidden; }
+.inner { position: relative; z-index: 2; text-align: center; }
+.band-ivory { background: var(--ivory); }
+.band-pearl { background: var(--pearl); }
+.band-taupe { background: var(--taupe); }
+.band-closing { background: var(--pearl); padding-bottom: 72px; }
+
+/* HERO */
+.band-hero {
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ivory);
+}
+.photo-circle {
+  width: 176px;
+  height: 176px;
+  margin: 18px auto 20px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid var(--sand);
+  padding: 6px;
+  background: #fff;
+}
+.photo-circle img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+.hero-name { font-family: "Cormorant Garamond", serif; font-size: 44px; font-weight: 500; color: var(--bark); line-height: 1.15; }
+.hero-date { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: var(--bark); }
+.hero-parent { margin-top: 10px; font-size: 12.5px; line-height: 1.65; color: var(--stone); max-width: 280px; margin-left: auto; margin-right: auto; }
+
+/* COUNTDOWN TERPISAH (LATAR 1 FOTO) */
+.band-countdown {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(170deg, #5A5046 0%, #3E3730 100%);
+  color: #fff;
+}
+.cd-bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.55; z-index: 0; }
+.cd-scrim { position: absolute; inset: 0; background: rgba(46, 40, 34, 0.58); z-index: 1; }
+.cd-inner { width: 100%; }
+.cd-date { font-family: "Cormorant Garamond", serif; font-size: 18px; color: #EFE6DA; margin-bottom: 18px; }
+.countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 18px 0 8px; }
+.cd-box { padding: 12px 4px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.12); }
+.cd-box strong { display: block; font-family: "Cormorant Garamond", serif; font-size: 25px; color: #fff; }
+.cd-box span { font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; }
+
+/* TYPOGRAPHY */
+.eyebrow { font-size: 10.5px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--stone); font-weight: 600; margin-bottom: 8px; }
+.eyebrow.light { color: #E5D9CA; }
+.sec-title { font-family: "Cormorant Garamond", serif; font-size: 34px; font-weight: 500; color: var(--bark); margin-bottom: 12px; }
+.sec-title.light { color: #FAF6F0; }
+.thin-rule { width: 52px; height: 1px; background: var(--sand); margin: 16px auto; }
+.lead { font-size: 13px; line-height: 1.7; color: var(--stone); max-width: 320px; margin: 0 auto; }
+.quote-txt { font-family: "Cormorant Garamond", serif; font-size: 20px; font-style: italic; line-height: 1.65; color: var(--bark); }
+.quote-src { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--stone); font-weight: 600; }
+
+/* PROFIL */
+.portrait-soft {
+  width: 156px;
+  height: 196px;
+  margin: 14px auto 18px;
+  border-radius: 14px;
+  overflow: hidden;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.portrait-soft img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; display: block; }
+.baby-full { font-family: "Cormorant Garamond", serif; font-size: 28px; font-weight: 600; color: var(--bark); margin-bottom: 6px; }
+.parents-line { margin-top: 4px; font-size: 13.5px; font-weight: 600; color: var(--bark); }
+
+/* ACARA */
+.events-list { display: grid; gap: 16px; margin-top: 18px; }
+.ev-card { padding: 28px 20px; border-radius: 16px; background: #fff; border: 1px solid var(--line); }
+.ev-card h3 { font-family: "Cormorant Garamond", serif; font-size: 24px; color: var(--bark); }
+.ev-day { margin-top: 8px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--stone); }
+.ev-num { font-family: "Cormorant Garamond", serif; font-size: 52px; font-weight: 500; line-height: 1; color: var(--bark); margin: 4px 0; }
+.ev-my { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone); }
+.ev-time { margin-top: 12px; font-size: 12.5px; font-weight: 600; color: var(--bark); }
+.ev-venue { margin-top: 8px; font-family: "Cormorant Garamond", serif; font-size: 19px; color: var(--bark); }
+.ev-addr { margin-top: 4px; font-size: 12.5px; color: var(--stone); line-height: 1.55; }
+
+/* GALERI POLAROID STRIP (KOLASE UNIK SOFT IVORY) */
+.polaroid-strip { display: grid; gap: 16px; margin-top: 18px; }
+.pol-card {
+  padding: 10px 10px 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 10px 22px rgba(75, 67, 59, 0.08);
+  cursor: pointer;
+}
+.pol-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 3px; }
+.pol-cap { margin-top: 8px; font-family: "Cormorant Garamond", serif; font-size: 16px; font-style: italic; color: var(--stone); }
+
+/* GIFT */
+.gift-drawer { display: none; margin-top: 18px; text-align: left; gap: 12px; }
+.gift-drawer.open { display: grid; }
+.gift-card { padding: 14px; border-radius: 12px; background: #fff; border: 1px solid var(--line); }
+.gc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+.gc-top strong { font-size: 12px; color: var(--bark); }
+.acc-num { font-family: "Cormorant Garamond", serif; font-size: 21px; font-weight: 600; color: var(--bark); }
+.acc-own { font-size: 12.5px; color: var(--stone); line-height: 1.55; }
+.copy-btn { padding: 4px 12px; border-radius: 999px; border: 1px solid var(--sand); background: transparent; color: var(--bark); font-size: 11px; font-weight: 600; cursor: pointer; }
+
+/* RSVP */
+.stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
+.stat { padding: 14px 10px; border-radius: 12px; background: #fff; border: 1px solid var(--line); }
+.stat strong { display: block; font-family: "Cormorant Garamond", serif; font-size: 28px; color: var(--bark); }
+.stat span { font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--stone); }
+.rsvp-form { display: grid; gap: 10px; text-align: left; }
+.rsvp-form input, .rsvp-form select, .rsvp-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--bark);
+  font: inherit;
+  font-size: 13px;
+}
+.wish-list { display: grid; gap: 10px; margin-top: 16px; text-align: left; max-height: 280px; overflow-y: auto; }
+.wish-card { padding: 13px; border-radius: 12px; background: #fff; border: 1px solid var(--line); }
+.w-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.w-head strong { font-size: 12.5px; color: var(--bark); }
+.w-badge { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #EBE6DE; color: var(--bark); }
+.w-msg { margin-top: 5px; font-size: 12.5px; line-height: 1.58; color: var(--bark); }
+.w-time { margin-top: 5px; font-size: 10px; color: var(--stone); }
+
+/* PENUTUP */
+.closing-parents { font-family: "Cormorant Garamond", serif; font-size: 26px; font-weight: 600; color: var(--bark); }
+.closing-sub { font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--stone); margin-top: 6px; }
+.brand-foot { margin-top: 24px; font-size: 10.5px; letter-spacing: 0.22em; }
+.brand-foot a { color: var(--stone); text-decoration: none; font-weight: 600; }
+
+/* BUTTONS */
+.btn-solid, .btn-light, .btn-outline {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 11px 26px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-solid { border: 0; background: var(--bark); color: #fff; }
+.btn-light { border: 1px solid rgba(255, 255, 255, 0.72); background: rgba(255, 255, 255, 0.14); color: #fff; }
+.btn-outline { border: 1px solid var(--bark); color: var(--bark); background: transparent; }
+
+/* LIGHTBOX, TOAST, MUSIC FAB, BOTTOM NAV */
+.lb { position: fixed; inset: 0; z-index: 90; background: rgba(30, 26, 22, 0.9); display: none; align-items: center; justify-content: center; padding: 20px; }
+.lb.open { display: flex; }
+.lb img { max-width: 100%; max-height: 85vh; border-radius: 8px; }
+.lb-close { position: absolute; top: 18px; right: 18px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.45); background: transparent; color: #fff; font-size: 22px; cursor: pointer; }
+.toast {
+  position: fixed; left: 50%; bottom: 82px; transform: translateX(-50%) translate3d(0, 12px, 0);
+  padding: 9px 16px; border-radius: 999px; background: var(--bark); color: #fff; font-size: 11.5px;
+  opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; z-index: 85;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translate3d(0, 0, 0); }
+.fab-music {
+  position: fixed; right: max(16px, calc(50% - 204px)); bottom: 72px;
+  width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--sand);
+  background: var(--bark); color: #fff; font-size: 17px; z-index: 50; cursor: pointer;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+}
+.fab-music.visible { opacity: 1; pointer-events: auto; }
+.fab-music.playing { animation: spin 6s linear infinite; }
+
+.bottom-nav {
+  position: fixed; left: 50%; bottom: 0; transform: translateX(-50%) translate3d(0, 100%, 0);
+  width: 100%; max-width: 440px; z-index: 48;
+  display: grid; grid-template-columns: repeat(6, 1fr);
+  padding: 12px 6px calc(12px + env(safe-area-inset-bottom));
+  background: rgba(250, 248, 245, 0.96);
+  border-top: 1px solid var(--line);
+  transition: transform 0.4s var(--ease);
+}
+.bottom-nav.visible { transform: translateX(-50%) translate3d(0, 0, 0); }
+.bottom-nav a { text-align: center; color: var(--stone); text-decoration: none; font-size: 10.5px; font-weight: 500; }
+.bottom-nav a.active { color: var(--bark); font-weight: 600; }
+
+/* ===== ANIMASI MUNCUL BERULANG + TEMPO (60FPS GPU-ONLY) ===== */
+.anim { opacity: 0; transition: opacity 0.25s ease, transform 0.25s ease; transition-delay: 0ms; backface-visibility: hidden; }
+.reveal-up { transform: translate3d(0, 22px, 0); }
+.anim.in { opacity: 1; transform: translate3d(0, 0, 0); transition: opacity 0.8s ease, transform 0.88s var(--ease); }
+.anim.in.d1 { transition-delay: 140ms; }
+.anim.in.d2 { transition-delay: 280ms; }
+.anim.in.d3 { transition-delay: 420ms; }
+.anim.in.d4 { transition-delay: 560ms; }
+
+/* ===== MODE TANPA FOTO: HAPUS SEMUA BINGKAI FOTO & GALERI ===== */
+body.no-photo .photo-circle,
+body.no-photo .portrait-soft,
+body.no-photo #gallerySection,
+body.no-photo .cd-bg-img,
+body.no-photo .bottom-nav a[href="#gallerySection"] { display: none !important; }
+body.no-photo .bottom-nav { grid-template-columns: repeat(5, 1fr); }
+
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
