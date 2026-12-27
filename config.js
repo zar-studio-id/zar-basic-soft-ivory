@@ -43,12 +43,11 @@ window.ZAR_CONFIG = {
     source: "Doa Walimatul Aqiqah"
   },
 
-  // Musik preset bawaan (taruh file di assets/seven_days_of_grace.mp3 atau assets/music.mp3)
+  // Musik preset bawaan (MP3 asli dengan nama musik aslinya)
   audioUrl: "assets/seven_days_of_grace.mp3",
   audioFallbacks: [
     "assets/music.mp3",
-    "assets/seven_days_of_grace.mp4",
-    "assets/music.mp4"
+    "assets/seven_days_of_grace.mp4"
   ],
 
   // Background utama Soft Ivory (taruh di assets/bg.webp)
