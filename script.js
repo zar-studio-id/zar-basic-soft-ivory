@@ -155,32 +155,90 @@
     if (btn) copyText(btn.dataset.copy);
   });
 
-  // Audio Preset
+  // Audio Preset (multi-fallback otomatis agar selalu aktif)
   const audio = $("bgAudio");
   const musicBtn = $("musicBtn");
   const bottomNav = $("bottomNav");
+  const audioSources = [cfg.audioUrl, ...(Array.isArray(cfg.audioFallbacks) ? cfg.audioFallbacks : [])]
+    .filter((u, i, arr) => typeof u === "string" && u.trim() !== "" && arr.indexOf(u) === i);
+  let audioIdx = 0;
   let playing = false;
-  if (cfg.audioUrl) {
-    audio.src = cfg.audioUrl;
-    audio.volume = 1;
+  let wantPlay = false;
+
+  audio.loop = true;
+  audio.volume = 1;
+  audio.muted = false;
+
+  function loadAudioSource(index) {
+    if (index >= audioSources.length) return false;
+    audioIdx = index;
+    audio.src = audioSources[audioIdx];
     audio.load();
+    return true;
   }
+
+  function tryPlayCurrent() {
+    if (!audioSources.length) return;
+    audio.muted = false;
+    audio.volume = 1;
+    const p = audio.play();
+    if (p && typeof p.then === "function") {
+      p.then(() => {
+        playing = true;
+        musicBtn.classList.add("playing");
+        musicBtn.textContent = "♪";
+      }).catch((err) => {
+        if (err && err.name === "NotAllowedError") {
+          showToast("Ketuk tombol ♪ untuk memutar musik");
+          return;
+        }
+        if (audioIdx + 1 < audioSources.length && wantPlay) {
+          loadAudioSource(audioIdx + 1);
+          tryPlayCurrent();
+        } else {
+          playing = false;
+          musicBtn.classList.remove("playing");
+          musicBtn.textContent = "✕";
+          showToast("File musik belum ditemukan di folder assets/");
+        }
+      });
+    }
+  }
+
+  audio.addEventListener("error", () => {
+    if (audioIdx + 1 < audioSources.length) {
+      loadAudioSource(audioIdx + 1);
+      if (wantPlay) tryPlayCurrent();
+    } else if (wantPlay) {
+      playing = false;
+      musicBtn.classList.remove("playing");
+      musicBtn.textContent = "✕";
+      showToast("File musik belum ditemukan di folder assets/");
+    }
+  });
+
+  if (audioSources.length) {
+    loadAudioSource(0);
+  }
+
   function playMusic() {
-    if (!cfg.audioUrl) return;
-    audio.play().then(() => {
-      playing = true;
-      musicBtn.classList.add("playing");
-      musicBtn.textContent = "♪";
-    }).catch(() => showToast("Ketuk tombol ♪ untuk memutar musik"));
+    if (!audioSources.length) return;
+    wantPlay = true;
+    tryPlayCurrent();
   }
+
   musicBtn.addEventListener("click", () => {
-    if (!cfg.audioUrl) return;
+    if (!audioSources.length) return;
     if (playing) {
+      wantPlay = false;
       audio.pause();
       playing = false;
       musicBtn.classList.remove("playing");
       musicBtn.textContent = "✕";
-    } else playMusic();
+    } else {
+      if (audioIdx >= audioSources.length) loadAudioSource(0);
+      playMusic();
+    }
   });
 
   $("openBtn").addEventListener("click", () => {
