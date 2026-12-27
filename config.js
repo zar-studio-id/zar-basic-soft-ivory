@@ -45,9 +45,10 @@ window.ZAR_CONFIG = {
     source: "Doa Walimatul Aqiqah"
   },
 
-  // Musik MP3 pilihan sendiri (nama unik per tema di folder assets/ — ganti sesuai nama file .mp3 kamu)
-  audioUrl: "assets/soft-ivory.mp3",
-  audioFallbacks: [],
+  // Musik MP3 otomatis: unggah lagu .mp3 apa saja (nama bebas!) ke folder assets/
+  // Tidak perlu ganti nama file atau edit baris ini.
+  audioUrl: "",
+  audioRepo: "zar-studio-id/zar-basic-soft-ivory",
 
   // Background utama Soft Ivory (taruh di assets/bg.webp)
   backgroundUrl: "assets/bg.webp",
