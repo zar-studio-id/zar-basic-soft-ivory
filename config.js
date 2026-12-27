@@ -87,11 +87,11 @@ window.ZAR_CONFIG = {
   },
 
   // Endpoint SheetDB untuk RSVP (aktif saat demoMode: false)
-  rsvpEndpoint: "https://sheetdb.io/api/v1/7t3g53jyyqrte",
+  rsvpEndpoint: "https://script.google.com/macros/s/AKfycbz-vRib6-cqWgEWKE8Yvfmn7QEUSpSkvpJMlz8kthMFfcUM7hfAkYCxQtaSwpuqv9Jm/exec",
 
   // Endpoint SheetDB khusus review/saran pengunjung di mode demo (terpisah dari Sheet klien)
   // Kolom baris 1: Timestamp | Tema | Nama | Kehadiran | Ucapan
-  demoRsvpEndpoint: "",
+  demoRsvpEndpoint: "https://script.google.com/macros/s/AKfycbz-vRib6-cqWgEWKE8Yvfmn7QEUSpSkvpJMlz8kthMFfcUM7hfAkYCxQtaSwpuqv9Jm/exec",
 
   initialWishes: [
     {
