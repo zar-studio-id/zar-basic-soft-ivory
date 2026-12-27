@@ -19,7 +19,7 @@ window.ZAR_CONFIG = {
 
   // true = mode demo (ucapan hanya disimpan lokal di browser)
   // false = mode klien asli (kirim real-time ke SheetDB)
-  demoMode: true,
+  demoMode: false,
 
   // true = sembunyikan seluruh galeri & semua bingkai foto tanpa sisa
   noPhotoMode: false,
