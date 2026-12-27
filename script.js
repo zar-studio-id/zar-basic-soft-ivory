@@ -199,7 +199,7 @@
           playing = false;
           musicBtn.classList.remove("playing");
           musicBtn.textContent = "✕";
-          showToast("File musik belum ditemukan di folder assets/");
+          showToast("File MP3 belum diunggah ke folder assets/ sesuai audioUrl di config.js");
         }
       });
     }
@@ -213,7 +213,7 @@
       playing = false;
       musicBtn.classList.remove("playing");
       musicBtn.textContent = "✕";
-      showToast("File musik belum ditemukan di folder assets/");
+      showToast("File MP3 belum diunggah ke folder assets/ sesuai audioUrl di config.js");
     }
   });
 
