@@ -88,7 +88,7 @@ window.ZAR_CONFIG = {
 
   // Endpoint SheetDB khusus review/saran pengunjung di mode demo (terpisah dari Sheet klien)
   // Kolom baris 1: Timestamp | Tema | Nama | Kehadiran | Ucapan
-  demoRsvpEndpoint: "",
+  demoRsvpEndpoint: https://sheetdb.io/api/v1/b87moqg2qbkh1,
 
   initialWishes: [
     {
