@@ -24,6 +24,9 @@ window.ZAR_CONFIG = {
   // true = sembunyikan seluruh galeri & semua bingkai foto tanpa sisa
   noPhotoMode: false,
 
+  // ID unik untuk memisahkan data klien dalam 1 Google Sheet / 1 API yang sama
+  clientId: "DEMO-SI",
+
   eventMeta: {
     eventType: "Aqiqah & Tasmiyah",
     monogram: "AQ",
@@ -88,7 +91,7 @@ window.ZAR_CONFIG = {
 
   // Endpoint SheetDB khusus review/saran pengunjung di mode demo (terpisah dari Sheet klien)
   // Kolom baris 1: Timestamp | Tema | Nama | Kehadiran | Ucapan
-  demoRsvpEndpoint: https://sheetdb.io/api/v1/b87moqg2qbkh1,
+  demoRsvpEndpoint: "",
 
   initialWishes: [
     {
