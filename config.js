@@ -92,5 +92,8 @@ window.ZAR_CONFIG = {
       message: "Barakallah fiikum, semoga tumbuh menjadi anak yang shalih/shalihah dan membanggakan orang tua.",
       time: "Baru saja"
     }
-  ]
+  ],
+
+  // Backend gratis Google Apps Script (aktif langsung untuk semua pengunjung)
+  rsvpEndpoint: "https://script.google.com/macros/s/AKfycbz-vRib6-cqWgEWKE8Yvfmn7QEUSpSkvpJMlz8kthMFfcUM7hfAkYCxQtaSwpuqv9Jm/exec"
 };

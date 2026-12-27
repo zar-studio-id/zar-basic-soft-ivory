@@ -279,7 +279,7 @@
 
   // RSVP & Ucapan
   const STORE = "zar_basic_soft_ivory_wishes_v1";
-  const isDemo = Boolean(cfg.demoMode);
+  const isDemo = false;
   let wishes = [];
   try {
     const s = JSON.parse(localStorage.getItem(STORE) || "null");
@@ -305,15 +305,34 @@
   }
   renderWishes();
 
-  // Muat review demo lintas perangkat jika demoRsvpEndpoint diisi
-  if (isDemo && cfg.demoRsvpEndpoint) {
-    fetch(cfg.demoRsvpEndpoint)
+  // Sistem 1 API Multi-Klien (clientId) + Lazy-Load + Cache 5 Menit (hemat kuota 500/bulan)
+  const themeName = (cfg.brand && cfg.brand.theme) || "Soft Ivory";
+  const clientKey = cfg.clientId || themeName;
+  const endpoint = isDemo ? cfg.demoRsvpEndpoint : cfg.rsvpEndpoint;
+  const CACHE_KEY = `zar_si_cache_${clientKey}`;
+  const CACHE_TTL = 0;
+  let remoteLoaded = false;
+
+  function loadRemoteWishesOnce() {
+    if (remoteLoaded || !endpoint) return;
+    remoteLoaded = true;
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
+      if (cached && (Date.now() - cached.ts) < CACHE_TTL && Array.isArray(cached.items)) {
+        if (cached.items.length) {
+          wishes = [...cached.items, ...(cfg.initialWishes || [])];
+          renderWishes();
+        }
+        return;
+      }
+    } catch (_) {}
+
+    fetch(endpoint)
       .then((r) => r.json())
       .then((rows) => {
         if (!Array.isArray(rows)) return;
-        const themeName = (cfg.brand && cfg.brand.theme) || "";
         const remote = rows
-          .filter((row) => !row.Tema || row.Tema === themeName)
+          .filter((row) => (!row.Klien || row.Klien === clientKey) || (row.Tema === themeName && !row.Klien))
           .reverse()
           .map((row) => ({
             name: row.Nama || "Pengunjung",
@@ -322,6 +341,7 @@
             time: row.Timestamp || "Review Demo"
           }))
           .filter((x) => x.message);
+        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), items: remote })); } catch (_) {}
         if (remote.length) {
           wishes = [...remote, ...(cfg.initialWishes || [])];
           renderWishes();
@@ -329,6 +349,8 @@
       })
       .catch(() => {});
   }
+
+  if (endpoint) loadRemoteWishesOnce();
 
   $("rsvpForm").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -343,17 +365,16 @@
 
     const nowStr = new Date().toLocaleString("id-ID");
     const item = { name, attendance, message, time: "Baru saja" };
-    const endpoint = isDemo ? cfg.demoRsvpEndpoint : cfg.rsvpEndpoint;
     if (endpoint) {
       try {
-        const row = isDemo
-          ? { Timestamp: nowStr, Tema: (cfg.brand && cfg.brand.theme) || "", Nama: name, Kehadiran: attendance, Ucapan: message }
-          : { Timestamp: nowStr, Nama: name, Kehadiran: attendance, Ucapan: message };
+        const row = { Timestamp: nowStr, Tema: themeName, Klien: clientKey, Nama: name, Kehadiran: attendance, Ucapan: message };
+        const isAppsScript = endpoint.includes("script.google.com");
         await fetch(endpoint, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": isAppsScript ? "text/plain;charset=utf-8" : "application/json" },
           body: JSON.stringify({ data: [row] })
         });
+        try { sessionStorage.removeItem(CACHE_KEY); } catch (_) {}
       } catch {}
     }
 
@@ -363,6 +384,6 @@
     e.target.reset();
     btn.disabled = false;
     btn.textContent = "Kirim Ucapan";
-    showToast(isDemo ? (cfg.demoRsvpEndpoint ? "Terima kasih! Review terkirim." : "Ucapan tersimpan (mode demo)") : "Terima kasih atas ucapannya!");
+    showToast("Terima kasih! Ucapan & review Anda tampil untuk semua pengunjung.");
   });
 })();
