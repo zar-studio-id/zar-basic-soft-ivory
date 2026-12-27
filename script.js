@@ -305,6 +305,31 @@
   }
   renderWishes();
 
+  // Muat review demo lintas perangkat jika demoRsvpEndpoint diisi
+  if (isDemo && cfg.demoRsvpEndpoint) {
+    fetch(cfg.demoRsvpEndpoint)
+      .then((r) => r.json())
+      .then((rows) => {
+        if (!Array.isArray(rows)) return;
+        const themeName = (cfg.brand && cfg.brand.theme) || "";
+        const remote = rows
+          .filter((row) => !row.Tema || row.Tema === themeName)
+          .reverse()
+          .map((row) => ({
+            name: row.Nama || "Pengunjung",
+            attendance: row.Kehadiran || "Hadir",
+            message: row.Ucapan || "",
+            time: row.Timestamp || "Review Demo"
+          }))
+          .filter((x) => x.message);
+        if (remote.length) {
+          wishes = [...remote, ...(cfg.initialWishes || [])];
+          renderWishes();
+        }
+      })
+      .catch(() => {});
+  }
+
   $("rsvpForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const name = $("wName").value.trim();
@@ -316,23 +341,28 @@
     btn.disabled = true;
     btn.textContent = "Mengirim...";
 
+    const nowStr = new Date().toLocaleString("id-ID");
     const item = { name, attendance, message, time: "Baru saja" };
-    if (!isDemo && cfg.rsvpEndpoint) {
+    const endpoint = isDemo ? cfg.demoRsvpEndpoint : cfg.rsvpEndpoint;
+    if (endpoint) {
       try {
-        await fetch(cfg.rsvpEndpoint, {
+        const row = isDemo
+          ? { Timestamp: nowStr, Tema: (cfg.brand && cfg.brand.theme) || "", Nama: name, Kehadiran: attendance, Ucapan: message }
+          : { Timestamp: nowStr, Nama: name, Kehadiran: attendance, Ucapan: message };
+        await fetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ data: [{ Timestamp: new Date().toLocaleString("id-ID"), Nama: name, Kehadiran: attendance, Ucapan: message }] })
+          body: JSON.stringify({ data: [row] })
         });
       } catch {}
     }
 
     wishes.unshift(item);
-    try { localStorage.setItem(STORE, JSON.stringify(wishes)); } catch {}
+    try { localStorage.setItem(STORE, JSON.stringify(wishes.slice(0, 50))); } catch {}
     renderWishes();
     e.target.reset();
     btn.disabled = false;
     btn.textContent = "Kirim Ucapan";
-    showToast(isDemo ? "Ucapan tersimpan (mode demo)" : "Terima kasih atas ucapannya!");
+    showToast(isDemo ? (cfg.demoRsvpEndpoint ? "Terima kasih! Review terkirim." : "Ucapan tersimpan (mode demo)") : "Terima kasih atas ucapannya!");
   });
 })();

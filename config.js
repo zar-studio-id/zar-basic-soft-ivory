@@ -86,6 +86,10 @@ window.ZAR_CONFIG = {
   // Endpoint SheetDB untuk RSVP (aktif saat demoMode: false)
   rsvpEndpoint: "https://sheetdb.io/api/v1/7t3g53jyyqrte",
 
+  // Endpoint SheetDB khusus review/saran pengunjung di mode demo (terpisah dari Sheet klien)
+  // Kolom baris 1: Timestamp | Tema | Nama | Kehadiran | Ucapan
+  demoRsvpEndpoint: "",
+
   initialWishes: [
     {
       name: "ZAR STUDIO",
