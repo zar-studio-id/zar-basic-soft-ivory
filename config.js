@@ -19,7 +19,6 @@ window.ZAR_CONFIG = {
 
   // true = mode demo (ucapan hanya disimpan lokal di browser)
   // false = mode klien asli (kirim real-time ke SheetDB)
-  demoMode: false,
 
   // true = sembunyikan seluruh galeri & semua bingkai foto tanpa sisa
   noPhotoMode: false,
@@ -85,13 +84,6 @@ window.ZAR_CONFIG = {
     recipient: "Nama Penerima Kado",
     address: "Contoh Alamat Lengkap Pengiriman Kado"
   },
-
-  // Endpoint SheetDB untuk RSVP (aktif saat demoMode: false)
-  rsvpEndpoint: "https://script.google.com/macros/s/AKfycbz-vRib6-cqWgEWKE8Yvfmn7QEUSpSkvpJMlz8kthMFfcUM7hfAkYCxQtaSwpuqv9Jm/exec",
-
-  // Endpoint SheetDB khusus review/saran pengunjung di mode demo (terpisah dari Sheet klien)
-  // Kolom baris 1: Timestamp | Tema | Nama | Kehadiran | Ucapan
-  demoRsvpEndpoint: "https://script.google.com/macros/s/AKfycbz-vRib6-cqWgEWKE8Yvfmn7QEUSpSkvpJMlz8kthMFfcUM7hfAkYCxQtaSwpuqv9Jm/exec",
 
   initialWishes: [
     {
