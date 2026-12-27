@@ -65,6 +65,11 @@
     if (m.countdownPhoto) $("countdownBgImg").src = m.countdownPhoto;
   }
 
+  const siAr = $("quoteArabic");
+  if (siAr) {
+    if (cfg.quote.arabic) { siAr.textContent = cfg.quote.arabic; siAr.style.display = ""; }
+    else { siAr.style.display = "none"; }
+  }
   $("quoteText").textContent = cfg.quote.text;
   $("quoteSource").textContent = cfg.quote.source;
   $("brandIg").href = cfg.brand.instagram;
@@ -156,6 +161,7 @@
   });
 
   // Audio MP3 Otomatis — deteksi file .mp3 apa saja (nama bebas!) di folder assets/ GitHub
+  // Memanggil audio.play() SECARA SINKRON di dalam klik agar TIDAK diblokir Chrome Android.
   const audio = $("bgAudio");
   const musicBtn = $("musicBtn");
   const bottomNav = $("bottomNav");
@@ -178,89 +184,114 @@
     return "";
   }
 
-  async function resolveAnyMp3() {
-    if (cfg.audioUrl && cfg.audioUrl.trim()) {
-      return cfg.audioUrl.trim();
-    }
-    const repo = detectGitHubRepo();
-    if (!repo) return "";
-
-    const cacheKey = `zar_mp3_${repo}`;
-    try {
-      const cached = JSON.parse(sessionStorage.getItem(cacheKey) || "null");
-      if (cached && cached.src && (Date.now() - cached.ts) < 10 * 60 * 1000) {
-        return cached.src;
-      }
-    } catch (_) {}
-
-    try {
-      const res = await fetch(`https://api.github.com/repos/${repo}/contents/assets`);
-      if (!res.ok) return "";
-      const files = await res.json();
-      if (!Array.isArray(files)) return "";
-      const mp3 = files.find((f) => f && f.type === "file" && /\.mp3$/i.test(f.name));
-      if (!mp3) return "";
-      const found = `assets/${encodeURIComponent(mp3.name)}`;
-      try { sessionStorage.setItem(cacheKey, JSON.stringify({ src: found, ts: Date.now() })); } catch (_) {}
-      return found;
-    } catch (_) {
-      return "";
-    }
-  }
-
-  async function ensureAudioReady() {
-    if (readySrc) return readySrc;
-    const src = await resolveAnyMp3();
-    if (src) {
-      readySrc = src;
+  function applyAudioSrc(src) {
+    if (!src) return "";
+    readySrc = src;
+    if (!audio.src || audio.getAttribute("src") !== src) {
       audio.src = src;
       audio.load();
     }
     return readySrc;
   }
 
-  // Deteksi lebih awal saat halaman dibuka supaya siap diputar begitu Buka Undangan diketuk
-  ensureAudioReady();
-
-  async function playMusic() {
-    wantPlay = true;
-    const src = await ensureAudioReady();
-    if (!src) {
-      playing = false;
-      musicBtn.classList.remove("playing");
-      musicBtn.textContent = "✕";
-      showToast("Belum ada file .mp3 di folder assets/");
+  // Ambil dari cache sessionStorage secara sinkron bila sudah pernah terdeteksi
+  (function preloadCachedMp3() {
+    if (cfg.audioUrl && cfg.audioUrl.trim()) {
+      applyAudioSrc(cfg.audioUrl.trim());
       return;
     }
+    const repo = detectGitHubRepo();
+    if (!repo) return;
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(`zar_mp3_${repo}`) || "null");
+      if (cached && cached.src && (Date.now() - cached.ts) < 10 * 60 * 1000) {
+        applyAudioSrc(cached.src);
+      }
+    } catch (_) {}
+  })();
+
+  let resolvingPromise = null;
+  function resolveAnyMp3() {
+    if (readySrc) return Promise.resolve(readySrc);
+    if (resolvingPromise) return resolvingPromise;
+    if (cfg.audioUrl && cfg.audioUrl.trim()) {
+      return Promise.resolve(applyAudioSrc(cfg.audioUrl.trim()));
+    }
+    const repo = detectGitHubRepo();
+    if (!repo) return Promise.resolve("");
+
+    resolvingPromise = fetch(`https://api.github.com/repos/${repo}/contents/assets`, { cache: "no-store" })
+      .then((res) => res.ok ? res.json() : [])
+      .then((files) => {
+        if (!Array.isArray(files)) return "";
+        const mp3 = files.find((f) => f && f.type === "file" && /\.mp3$/i.test(f.name));
+        if (!mp3) return "";
+        const found = `assets/${encodeURIComponent(mp3.name)}`;
+        try { sessionStorage.setItem(`zar_mp3_${repo}`, JSON.stringify({ src: found, ts: Date.now() })); } catch (_) {}
+        return applyAudioSrc(found);
+      })
+      .catch(() => "")
+      .finally(() => { resolvingPromise = null; });
+    return resolvingPromise;
+  }
+
+  // Pre-fetch lebih awal saat halaman pertama kali dibuka
+  resolveAnyMp3();
+
+  function attemptPlayNow() {
     audio.muted = false;
     audio.volume = 1;
-    audio.play().then(() => {
-      playing = true;
-      musicBtn.classList.add("playing");
-      musicBtn.textContent = "♪";
-    }).catch((err) => {
-      if (err && err.name === "NotAllowedError") {
-        showToast("Ketuk tombol ♪ untuk memutar musik");
-      } else {
+    const p = audio.play();
+    if (p && typeof p.then === "function") {
+      p.then(() => {
+        playing = true;
+        musicBtn.classList.add("playing");
+        musicBtn.textContent = "♪";
+      }).catch((err) => {
         playing = false;
         musicBtn.classList.remove("playing");
         musicBtn.textContent = "✕";
-        showToast("Gagal memutar file .mp3 — pastikan format MP3 valid");
+        if (err && err.name === "NotAllowedError") {
+          showToast("Ketuk tombol ♪ untuk memutar musik");
+        } else {
+          showToast("Gagal memutar file .mp3");
+        }
+      });
+    }
+  }
+
+  function playMusic() {
+    wantPlay = true;
+    // Sinkron! Langsung panggil audio.play() tanpa await bila src sudah siap
+    if (readySrc) {
+      attemptPlayNow();
+      return;
+    }
+    // Jika masih memindai GitHub API, buka kunci audio dulu lalu putar begitu ketemu
+    resolveAnyMp3().then((src) => {
+      if (!src) {
+        playing = false;
+        musicBtn.classList.remove("playing");
+        musicBtn.textContent = "✕";
+        showToast("Belum ada file .mp3 di folder assets/");
+        return;
       }
+      if (wantPlay) attemptPlayNow();
     });
   }
 
   audio.addEventListener("error", () => {
+    const oldSrc = readySrc;
     readySrc = "";
     try {
       const repo = detectGitHubRepo();
       if (repo) sessionStorage.removeItem(`zar_mp3_${repo}`);
     } catch (_) {}
-    if (wantPlay) {
-      playing = false;
-      musicBtn.classList.remove("playing");
-      musicBtn.textContent = "✕";
-      showToast("File .mp3 tidak terbaca, silakan cek di folder assets/");
+    if (wantPlay && oldSrc) {
+      resolveAnyMp3().then((src) => {
+        if (src && src !== oldSrc && wantPlay) attemptPlayNow();
+        else showToast("File .mp3 tidak terbaca di folder assets/");
+      });
     }
   });
 
@@ -323,9 +354,14 @@
   const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
   function renderWishes() {
-    let ok = 0, no = 0;
-    wishes.forEach((w) => { if (w.attendance === "Hadir") ok++; else no++; });
+    let ok = 0, maybe = 0, no = 0;
+    wishes.forEach((w) => {
+      if (w.attendance === "Hadir") ok++;
+      else if (w.attendance === "Belum Pasti") maybe++;
+      else no++;
+    });
     $("cHadir").textContent = ok;
+    $("cRagu").textContent = maybe;
     $("cTidak").textContent = no;
     $("wishList").innerHTML = wishes.map((w) => `
       <div class="wish-card">

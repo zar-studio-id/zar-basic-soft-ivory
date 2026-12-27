@@ -187,7 +187,7 @@ body.locked { overflow: hidden; height: 100vh; }
 .copy-btn { padding: 4px 12px; border-radius: 999px; border: 1px solid var(--sand); background: transparent; color: var(--bark); font-size: 11px; font-weight: 600; cursor: pointer; }
 
 /* RSVP */
-.stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
+.stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0; }
 .stat { padding: 14px 10px; border-radius: 12px; background: #fff; border: 1px solid var(--line); }
 .stat strong { display: block; font-family: "Cormorant Garamond", serif; font-size: 28px; color: var(--bark); }
 .stat span { font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--stone); }
@@ -284,3 +284,16 @@ body.no-photo .bottom-nav a[href="#gallerySection"] { display: none !important; 
 body.no-photo .bottom-nav { grid-template-columns: repeat(5, 1fr); }
 
 @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+
+/* Kutipan Arab Resmi (RTL + Harakat Jelas) */
+.quote-arabic {
+  font-family: 'Amiri', 'Traditional Arabic', serif;
+  font-size: 21px;
+  line-height: 2.2;
+  color: var(--ink, #2d2926);
+  direction: rtl;
+  text-align: center;
+  margin: 0 0 14px;
+  letter-spacing: 0;
+}

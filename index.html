@@ -6,8 +6,8 @@
   <title>Soft Ivory — Undangan Aqiqah | ZAR STUDIO</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=9" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=12" />
 </head>
 <body class="locked">
   <audio id="bgAudio" preload="auto" playsinline loop></audio>
@@ -69,6 +69,7 @@
       <!-- DOA & SAMBUTAN -->
       <section class="band band-pearl">
         <div class="inner anim reveal-up">
+          <p class="quote-arabic" id="quoteArabic" lang="ar" dir="rtl"></p>
           <p class="quote-txt" id="quoteText"></p>
           <div class="thin-rule"></div>
           <p class="quote-src" id="quoteSource"></p>
@@ -127,12 +128,14 @@
           <h2 class="sec-title">RSVP &amp; Ucapan</h2>
           <div class="stat-row">
             <div class="stat ok"><strong id="cHadir">0</strong><span>Hadir</span></div>
+            <div class="stat maybe"><strong id="cRagu">0</strong><span>Belum Pasti</span></div>
             <div class="stat no"><strong id="cTidak">0</strong><span>Tidak Hadir</span></div>
           </div>
           <form class="rsvp-form" id="rsvpForm">
             <input type="text" id="wName" placeholder="Nama Anda" required />
             <select id="wAtt">
               <option value="Hadir">Hadir</option>
+              <option value="Belum Pasti">Belum Pasti</option>
               <option value="Tidak Hadir">Tidak Hadir</option>
             </select>
             <textarea id="wMsg" rows="3" placeholder="Tulis doa terbaik..." required></textarea>
@@ -176,7 +179,7 @@
     </nav>
   </div>
 
-  <script src="config.js?v=9"></script>
-  <script src="script.js?v=9"></script>
+  <script src="config.js?v=10"></script>
+  <script src="script.js?v=12"></script>
 </body>
 </html>
