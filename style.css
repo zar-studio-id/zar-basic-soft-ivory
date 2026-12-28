@@ -1,6 +1,6 @@
 /* =================================================================
-   ZAR STUDIO v2 — PAKET STANDAR (TEMA BASIC) • HARGA TERENDAH Rp 59k
-   TEMA: SOFT IVORY (AQIQAH & TASMIYAH) — Bersih, Tanpa Layer 2.5D/3D
+   ZAR STUDIO v4 — PAKET STANDAR (TEMA BASIC) • 2.5D MINIMALIS MODERN
+   TEMA: SOFT IVORY (AQIQAH & TASMIYAH) — Layer 2.5D + Zoom-In + Arched Countdown
    ================================================================= */
 :root {
   --ivory: #FAF8F5;
@@ -25,6 +25,7 @@ body.locked { overflow: hidden; height: 100vh; }
 
 .device-shell {
   width: 100%;
+  perspective: 1100px;
   max-width: 440px;
   min-height: 100vh;
   margin: 0 auto;
@@ -46,16 +47,36 @@ body.locked { overflow: hidden; height: 100vh; }
   justify-content: center;
   padding: 28px 24px;
   background: var(--ivory);
-  transition: opacity 0.75s ease, transform 0.85s var(--ease);
+  perspective: 1100px;
+  transform-style: preserve-3d;
+  transition: opacity 0.9s ease, transform 1.15s var(--ease);
 }
-.cover.opened { opacity: 0; transform: translate3d(0, -102%, 0); pointer-events: none; }
+.cover.opened { opacity: 0; transform: scale(1.16) translate3d(0, 0, 110px); pointer-events: none; }
 .cover-bg, .hero-bg {
   position: absolute;
   inset: 0;
   background-size: cover;
   background-position: center;
-  opacity: 0.92;
+  opacity: 0.86;
   pointer-events: none;
+  transform: scale(1.03);
+}
+.cover-veil, .hero-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(250, 248, 245, 0.56) 0%, rgba(243, 239, 234, 0.72) 55%, rgba(234, 226, 215, 0.58) 100%);
+}
+.cover-arch-line {
+  position: absolute;
+  inset: 22px 20px;
+  border: 1px solid rgba(186, 168, 146, 0.45);
+  border-radius: 999px 999px 18px 18px;
+  pointer-events: none;
+  z-index: 1;
+  transform: translate3d(0, 0, 18px);
 }
 .cover-inner { position: relative; z-index: 2; text-align: center; width: 100%; }
 .cover-name {
@@ -95,14 +116,26 @@ body.locked { overflow: hidden; height: 100vh; }
   background: var(--ivory);
 }
 .photo-circle {
+  position: relative;
   width: 176px;
   height: 176px;
-  margin: 18px auto 20px;
+  margin: 22px auto 24px;
   border-radius: 50%;
-  overflow: hidden;
+  overflow: visible;
   border: 1px solid var(--sand);
   padding: 6px;
   background: #fff;
+  box-shadow: 0 14px 28px rgba(75, 67, 59, 0.12);
+  transform: translate3d(0, 0, 16px);
+}
+.photo-circle::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 1px solid rgba(203, 187, 166, 0.75);
+  box-shadow: 0 4px 12px rgba(75, 67, 59, 0.05);
+  pointer-events: none;
 }
 .photo-circle img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
 .hero-name { font-family: "Cormorant Garamond", serif; font-size: 44px; font-weight: 500; color: var(--bark); line-height: 1.15; }
@@ -111,15 +144,26 @@ body.locked { overflow: hidden; height: 100vh; }
 
 /* COUNTDOWN TERPISAH (LATAR 1 FOTO) */
 .band-countdown {
-  min-height: 70vh;
+  min-height: 74vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(170deg, #5A5046 0%, #3E3730 100%);
+  padding: 58px 26px;
+  background: linear-gradient(175deg, #EFE9E0 0%, #E3D9CB 100%);
   color: #fff;
 }
-.cd-bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.55; z-index: 0; }
-.cd-scrim { position: absolute; inset: 0; background: rgba(46, 40, 34, 0.58); z-index: 1; }
+.cd-arch-window {
+  position: absolute;
+  inset: 28px 22px;
+  border-radius: 999px 999px 22px 22px;
+  overflow: hidden;
+  background: linear-gradient(170deg, #62564B 0%, #3F372F 100%);
+  border: 1px solid rgba(203, 187, 166, 0.75);
+  box-shadow: 0 18px 36px rgba(62, 55, 48, 0.22), 0 0 0 6px rgba(255, 255, 255, 0.45);
+  z-index: 0;
+}
+.cd-bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.62; z-index: 0; transform: scale(1.04); }
+.cd-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(46, 40, 34, 0.42) 0%, rgba(46, 40, 34, 0.62) 100%); z-index: 1; }
 .cd-inner { width: 100%; }
 .cd-date { font-family: "Cormorant Garamond", serif; font-size: 18px; color: #EFE6DA; margin-bottom: 18px; }
 .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 18px 0 8px; }
@@ -139,15 +183,28 @@ body.locked { overflow: hidden; height: 100vh; }
 
 /* PROFIL */
 .portrait-soft {
+  position: relative;
   width: 156px;
   height: 196px;
-  margin: 14px auto 18px;
-  border-radius: 14px;
-  overflow: hidden;
+  margin: 18px auto 24px;
+  border-radius: 999px 999px 16px 16px;
+  overflow: visible;
   padding: 6px;
   background: #fff;
-  border: 1px solid var(--line);
+  border: 1px solid var(--sand);
+  box-shadow: 0 12px 26px rgba(75, 67, 59, 0.11);
 }
+.portrait-soft::before {
+  content: '';
+  position: absolute;
+  inset: 6px -8px -8px 8px;
+  border-radius: 999px 999px 16px 16px;
+  border: 1px solid rgba(203, 187, 166, 0.72);
+  background: rgba(234, 226, 215, 0.35);
+  z-index: -1;
+  pointer-events: none;
+}
+.portrait-soft img { border-radius: 999px 999px 12px 12px !important; }
 .portrait-soft img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; display: block; }
 .baby-full { font-family: "Cormorant Garamond", serif; font-size: 28px; font-weight: 600; color: var(--bark); margin-bottom: 6px; }
 .parents-line { margin-top: 4px; font-size: 13.5px; font-weight: 600; color: var(--bark); }
@@ -166,13 +223,27 @@ body.locked { overflow: hidden; height: 100vh; }
 /* GALERI POLAROID STRIP (KOLASE UNIK SOFT IVORY) */
 .polaroid-strip { display: grid; gap: 16px; margin-top: 18px; }
 .pol-card {
+  position: relative;
   padding: 10px 10px 14px;
   background: #fff;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(203, 187, 166, 0.65);
   border-radius: 6px;
-  box-shadow: 0 10px 22px rgba(75, 67, 59, 0.08);
+  box-shadow: 0 12px 26px rgba(75, 67, 59, 0.11);
   cursor: pointer;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s ease;
 }
+.pol-card::before {
+  content: '';
+  position: absolute;
+  inset: 4px -4px -5px 5px;
+  border: 1px solid rgba(203, 187, 166, 0.48);
+  background: rgba(243, 239, 234, 0.8);
+  border-radius: 6px;
+  z-index: -1;
+  pointer-events: none;
+}
+.pol-card:nth-child(odd).in { transform: translate3d(0, 0, 0) rotate(-1.1deg); }
+.pol-card:nth-child(even).in { transform: translate3d(0, 0, 0) rotate(1.1deg); }
 .pol-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 3px; }
 .pol-cap { margin-top: 8px; font-family: "Cormorant Garamond", serif; font-size: 16px; font-style: italic; color: var(--stone); }
 
@@ -296,4 +367,64 @@ body.no-photo .bottom-nav { grid-template-columns: repeat(5, 1fr); }
   text-align: center;
   margin: 0 0 14px;
   letter-spacing: 0;
+}
+
+
+/* ===== LAYER 2.5D MINIMALIS MODERN (GPU-ONLY 60FPS) ===== */
+.layer-25d {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform;
+}
+.layer-25d svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 6px 12px rgba(75, 67, 59, 0.08)); }
+
+.l-cover-tr { top: 8px; right: -8px; width: 118px; height: 118px; opacity: 0.9; animation: float25dA 7.5s ease-in-out infinite; }
+.l-cover-bl { bottom: 12px; left: -10px; width: 112px; height: 112px; opacity: 0.85; transform: rotate(180deg); animation: float25dB 8.2s ease-in-out infinite; }
+
+.l-hero-tl { top: 14px; left: -10px; width: 108px; height: 108px; opacity: 0.88; transform: scaleX(-1); animation: float25dB 7.8s ease-in-out infinite; }
+.l-hero-br { bottom: 26px; right: -8px; width: 104px; height: 104px; opacity: 0.86; transform: rotate(90deg); animation: float25dA 8.6s ease-in-out infinite; }
+
+.l-arch-soft {
+  top: 26px; left: 50%; width: 88%; height: calc(100% - 52px);
+  transform: translateX(-50%);
+  border: 1px solid rgba(203, 187, 166, 0.42);
+  border-radius: 999px 999px 18px 18px;
+}
+.l-sprig-right { top: 16px; right: -16px; width: 104px; height: 104px; opacity: 0.72; animation: float25dA 8s ease-in-out infinite; }
+.l-arch-closing {
+  top: 22px; left: 50%; width: 86%; height: calc(100% - 44px);
+  transform: translateX(-50%);
+  border: 1px solid rgba(203, 187, 166, 0.42);
+  border-radius: 999px 999px 18px 18px;
+}
+
+/* Reveal 2.5D halus pada jendela countdown */
+.reveal-25d { transform: scale(0.95) translate3d(0, 18px, -18px); }
+.anim.in.reveal-25d { transform: scale(1) translate3d(0, 0, 0); }
+
+/* Transisi zoom masuk ke halaman pertama setelah sampul dibuka */
+.hero-zoom-in .hero-inner { animation: heroZoomArrive 1.05s var(--ease) both; }
+@keyframes heroZoomArrive {
+  from { opacity: 0; transform: scale(0.92) translate3d(0, 20px, -30px); }
+  to { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+}
+
+@keyframes float25dA {
+  0%, 100% { transform: translate3d(0, 0, 10px) rotate(0deg); }
+  50% { transform: translate3d(-4px, 7px, 18px) rotate(2.2deg); }
+}
+@keyframes float25dB {
+  0%, 100% { transform: rotate(180deg) translate3d(0, 0, 8px); }
+  50% { transform: rotate(182deg) translate3d(4px, -6px, 16px); }
+}
+.l-hero-tl { animation: float25dFlip 7.8s ease-in-out infinite; }
+@keyframes float25dFlip {
+  0%, 100% { transform: scaleX(-1) translate3d(0, 0, 8px); }
+  50% { transform: scaleX(-1) translate3d(-3px, 6px, 16px) rotate(2deg); }
+}
+.l-hero-br { animation: float25dRot 8.6s ease-in-out infinite; }
+@keyframes float25dRot {
+  0%, 100% { transform: rotate(90deg) translate3d(0, 0, 8px); }
+  50% { transform: rotate(92deg) translate3d(-4px, 5px, 16px); }
 }

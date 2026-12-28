@@ -309,6 +309,7 @@
 
   $("openBtn").addEventListener("click", () => {
     $("cover").classList.add("opened");
+    $("homeSection").classList.add("hero-zoom-in");
     document.body.classList.remove("locked");
     musicBtn.classList.add("visible");
     bottomNav.classList.add("visible");
