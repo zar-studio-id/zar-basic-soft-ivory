@@ -1,1 +1,1 @@
-# zar-basic-soft-ivory
+# zar-standar-soft-ivory
