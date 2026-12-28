@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=12" />
+  <link rel="stylesheet" href="style.css?v=14" />
 </head>
 <body class="locked">
   <audio id="bgAudio" preload="auto" playsinline loop></audio>
@@ -16,6 +16,10 @@
     <!-- ===== SAMPUL MINIMALIS ===== -->
     <section class="cover" id="cover">
       <div class="cover-bg" id="coverBg" aria-hidden="true"></div>
+      <div class="cover-veil" aria-hidden="true"></div>
+      <div class="cover-arch-line" aria-hidden="true"></div>
+      <div class="layer-25d l-cover-tr" aria-hidden="true"><svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M108 12C76 18 42 46 18 106" stroke="#CBBBA6" stroke-width="1.4" stroke-linecap="round"/><path d="M74 34C64 24 50 22 42 30C52 36 64 38 74 34Z" fill="#DFD3C3" fill-opacity="0.72"/><path d="M56 54C44 46 30 46 22 56C34 60 46 60 56 54Z" fill="#D5C6B3" fill-opacity="0.62"/><path d="M84 44C96 42 106 48 110 58C98 58 88 54 84 44Z" fill="#DFD3C3" fill-opacity="0.68"/><path d="M64 66C76 66 86 72 90 84C78 82 68 76 64 66Z" fill="#CBBBA6" fill-opacity="0.45"/></svg></div>
+      <div class="layer-25d l-cover-bl" aria-hidden="true"><svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M108 12C76 18 42 46 18 106" stroke="#CBBBA6" stroke-width="1.4" stroke-linecap="round"/><path d="M74 34C64 24 50 22 42 30C52 36 64 38 74 34Z" fill="#DFD3C3" fill-opacity="0.72"/><path d="M56 54C44 46 30 46 22 56C34 60 46 60 56 54Z" fill="#D5C6B3" fill-opacity="0.62"/><path d="M84 44C96 42 106 48 110 58C98 58 88 54 84 44Z" fill="#DFD3C3" fill-opacity="0.68"/><path d="M64 66C76 66 86 72 90 84C78 82 68 76 64 66Z" fill="#CBBBA6" fill-opacity="0.45"/></svg></div>
       <div class="cover-inner">
         <p class="eyebrow" id="coverType">Aqiqah &amp; Tasmiyah</p>
         <div class="thin-rule"></div>
@@ -36,6 +40,9 @@
       <!-- HALAMAN 1: HERO (BERSIH TANPA COUNTDOWN) -->
       <section class="band band-hero" id="homeSection">
         <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+        <div class="hero-veil" aria-hidden="true"></div>
+        <div class="layer-25d l-hero-tl" aria-hidden="true"><svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M108 12C76 18 42 46 18 106" stroke="#CBBBA6" stroke-width="1.4" stroke-linecap="round"/><path d="M74 34C64 24 50 22 42 30C52 36 64 38 74 34Z" fill="#DFD3C3" fill-opacity="0.72"/><path d="M56 54C44 46 30 46 22 56C34 60 46 60 56 54Z" fill="#D5C6B3" fill-opacity="0.62"/><path d="M84 44C96 42 106 48 110 58C98 58 88 54 84 44Z" fill="#DFD3C3" fill-opacity="0.68"/><path d="M64 66C76 66 86 72 90 84C78 82 68 76 64 66Z" fill="#CBBBA6" fill-opacity="0.45"/></svg></div>
+        <div class="layer-25d l-hero-br" aria-hidden="true"><svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M108 12C76 18 42 46 18 106" stroke="#CBBBA6" stroke-width="1.4" stroke-linecap="round"/><path d="M74 34C64 24 50 22 42 30C52 36 64 38 74 34Z" fill="#DFD3C3" fill-opacity="0.72"/><path d="M56 54C44 46 30 46 22 56C34 60 46 60 56 54Z" fill="#D5C6B3" fill-opacity="0.62"/><path d="M84 44C96 42 106 48 110 58C98 58 88 54 84 44Z" fill="#DFD3C3" fill-opacity="0.68"/><path d="M64 66C76 66 86 72 90 84C78 82 68 76 64 66Z" fill="#CBBBA6" fill-opacity="0.45"/></svg></div>
         <div class="inner hero-inner anim reveal-up">
           <p class="eyebrow" id="heroType">Tasyakuran Aqiqah</p>
           <div class="photo-circle" id="heroPhotoWrap">
@@ -50,8 +57,10 @@
 
       <!-- HALAMAN 2: COUNTDOWN TERPISAH (LATAR 1 FOTO) -->
       <section class="band band-countdown" id="countdownSection">
-        <img class="cd-bg-img" id="countdownBgImg" src="" alt="" loading="lazy" />
-        <div class="cd-scrim" aria-hidden="true"></div>
+        <div class="cd-arch-window anim reveal-25d" aria-hidden="true">
+          <img class="cd-bg-img" id="countdownBgImg" src="" alt="" loading="lazy" />
+          <div class="cd-scrim"></div>
+        </div>
         <div class="inner cd-inner anim reveal-up">
           <p class="eyebrow light">Menuju Hari Acara</p>
           <h2 class="sec-title light">Hitung Mundur</h2>
@@ -68,6 +77,7 @@
 
       <!-- DOA & SAMBUTAN -->
       <section class="band band-pearl">
+        <div class="layer-25d l-arch-soft" aria-hidden="true"></div>
         <div class="inner anim reveal-up">
           <p class="quote-arabic" id="quoteArabic" lang="ar" dir="rtl"></p>
           <p class="quote-txt" id="quoteText"></p>
@@ -78,6 +88,7 @@
 
       <!-- PROFIL ANAK -->
       <section class="band band-ivory" id="profileSection">
+        <div class="layer-25d l-sprig-right" aria-hidden="true"><svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M108 12C76 18 42 46 18 106" stroke="#CBBBA6" stroke-width="1.4" stroke-linecap="round"/><path d="M74 34C64 24 50 22 42 30C52 36 64 38 74 34Z" fill="#DFD3C3" fill-opacity="0.72"/><path d="M56 54C44 46 30 46 22 56C34 60 46 60 56 54Z" fill="#D5C6B3" fill-opacity="0.62"/><path d="M84 44C96 42 106 48 110 58C98 58 88 54 84 44Z" fill="#DFD3C3" fill-opacity="0.68"/><path d="M64 66C76 66 86 72 90 84C78 82 68 76 64 66Z" fill="#CBBBA6" fill-opacity="0.45"/></svg></div>
         <div class="inner">
           <p class="eyebrow anim reveal-up">Profil Anak</p>
           <h2 class="sec-title anim reveal-up d1">Tasmiyah</h2>
@@ -147,6 +158,7 @@
 
       <!-- PENUTUP -->
       <section class="band band-closing">
+        <div class="layer-25d l-arch-closing" aria-hidden="true"></div>
         <div class="inner anim reveal-up">
           <p class="lead">Merupakan kebahagiaan bagi kami atas kehadiran dan doa restu Bapak/Ibu/Saudara/i.</p>
           <div class="thin-rule"></div>
@@ -180,6 +192,6 @@
   </div>
 
   <script src="config.js?v=10"></script>
-  <script src="script.js?v=12"></script>
+  <script src="script.js?v=14"></script>
 </body>
 </html>
